@@ -22,6 +22,15 @@ Como analogia podemos pensar assim:
 2. Threads: cada bloquinho trabalhador que vai processar (fazer o que deve ser feito)
 3. GPU: onde tudo isso mora.
 
+# Threads
+Uma `thread` é o kernel executando dentro de um processador da GPU, milhares de `threads` executam o mesmo kernel. Com uma analogia `threads` são soldados, é quem trabalha para concluir o objetivo.
+
+# Blocks
+As `threads` são agrupadas em `blocos` e dentro desses bloco elas podem compartilhar informação/memória.
+
+# Grid
+O conjunto de todos os `blocos` nós chamamos de `grid`.
+
 # Funções kernel `__global__`, `__device__`, `__host__`:
 Esses dunders (__dunder__) dizem onde a função roda e quem pode chamar essa função (qual dispositivo `CPU` ou `GPU` podem solicitar sua rodada)
 - `__global__`
