@@ -1,0 +1,64 @@
+---
+title: "Estatistica"
+author: "Egito"
+date: "2026-08-06"
+output: pdf_document
+---
+
+```{r}
+# População
+set.seed(42)
+μ <- 3.5
+σ <- 1.2
+N <- 10000000
+
+height_k218b <- rnorm(n = N, mean = μ, sd = σ)
+```
+
+```{r}
+# Amostra
+set.seed(42)
+n <- 1000
+sample_height_k218b <- sample(height_k2_18b, size = n, replace = FALSE)
+x_bar <- mean(sample_height_k218b)
+s <- sd(sample_height_k218b)
+sprintf("x_bar: %f | std: %f", x_bar, s)
+```
+
+```{r}
+library(ggplot2)
+ggplot(data.frame(sample_height_k218b), aes(x = sample_height_k218b)) +
+  geom_histogram(aes(y = ..density..), bins = 20, fill = "#2E86AB", color = "white", alpha = 0.8) +
+  geom_density(color = "#D64933", size = 1.2) +
+  labs(
+    title = "Distribuição das Alturas - Amostra K2-18b",
+    subtitle = sprintf("Média: %.2f | Desvio Padrão: %.2f | n = %d", x_bar, s, n),
+    x = "Altura (unidades)",
+    y = "Densidade"
+  ) +
+  theme_classic() +
+  theme(
+    plot.title = element_text(size = 16, face = "bold"),
+    plot.subtitle = element_text(size = 12),
+    axis.title = element_text(size = 12)
+  ) +
+  geom_vline(xintercept = x_bar, color = "#D64933", linetype = "dashed", size = 1.2) +
+  annotate("text", x = x_bar + 0.2, y = 0.1, label = "Média", color = "#D64933", size = 4) +
+  geom_vline(xintercept = c(x_bar - s, x_bar + s), color = "black", linetype = "dotted", size = 1) +
+  annotate("text", x = x_bar + s + 0.2, y = 0.08, label = "±1 dp", color = "black", size = 3.5)
+```
+
+```{r}
+# Teste t para uma amostra
+
+mu0 <- 3.5
+
+teste <- t.test(
+  sample_height_k218b,
+  mu = mu0,
+  alternative = "two.sided",
+  conf.level = 0.99
+)
+
+teste
+```
